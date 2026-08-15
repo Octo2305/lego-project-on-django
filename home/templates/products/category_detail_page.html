@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>{{ category.name }}</h1>
+
+{% if category.image %}
+<img src="{{ category.image.url }}" width="300">
+{% endif %}
+
+<p>
+    {{ category.description }}
+</p>
+
+
+<h2>Товары категории</h2>
+
+{% if products %}
+
+<div>
+{% for product in products %}
+
+<div>
+    <h3>{{ product.name }}</h3>
+
+    {% if product.image %}
+    <img src="{{ product.image.url }}" width="150">
+    {% endif %}
+
+    <p>
+        Цена: {{ product.price }} сум
+    </p>
+    <div class="mt-auto">
+            <a href="{% url 'product_detail' product.pk %}"
+                class="btn btn-primary w-100">
+                Подробнее
+            </a>
+    </div>
+
+</div>
+
+<hr>
+
+{% endfor %}
+</div>
+
+{% else %}
+
+<p>Товаров пока нет</p>
+
+{% endif %}
+
+
+{% endblock %}

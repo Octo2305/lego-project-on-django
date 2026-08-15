@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Избранное
+{% endblock %}
+
+
+{% block content %}
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="fw-bold mb-4">
+    Избранное
+</h2>
+
+
+<div class="row g-4">
+
+
+{% for item in wishlist %}
+
+<div class="col-md-6 col-lg-4">
+
+
+<div class="card h-100 shadow-sm border-0">
+
+
+{% if item.product.image %}
+    <img src="{{ item.product.image.url }}"
+         class="card-img-top"
+         style="height:250px; object-fit:cover;"
+         alt="{{ item.product.name }}">
+{% else %}
+    <img src="https://via.placeholder.com/400x300"
+         class="card-img-top"
+         style="height:250px; object-fit:cover;"
+         alt="Нет изображения">
+{% endif %}
+
+
+
+<div class="card-body d-flex flex-column">
+
+
+<h5 class="fw-bold">
+{{ item.product.name }}
+</h5>
+
+
+<p class="text-muted">
+{{ item.product.description|truncatewords:15 }}
+</p>
+
+
+<h5 class="fw-bold mt-auto">
+{{ item.product.price }} сум
+</h5>
+
+
+
+<div class="d-flex gap-2 mt-3">
+
+
+<form method="post"
+      action="{% url 'cart_add' %}"
+      class="flex-grow-1">
+
+{% csrf_token %}
+
+<input type="hidden"
+       name="product_id"
+       value="{{ item.product.id }}">
+
+
+<input type="hidden"
+       name="quantity"
+       value="1">
+
+
+<button class="btn btn-dark w-100">
+В корзину
+</button>
+
+
+</form>
+
+
+
+<form method="post" action="{% url 'wishlist_delete' item.id %}">
+    {% csrf_token %}
+    <button class="btn btn-outline-danger">
+        ✕
+    </button>
+</form>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+{% empty %}
+
+
+<div class="col-12">
+
+<div class="alert alert-info text-center">
+
+Избранное пусто
+
+</div>
+
+</div>
+
+
+{% endfor %}
+
+
+</div>
+
+</div>
+
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout
+{% endblock %}
+{% block content %}
+<div class="container py-5">
+	<h1 class="mb-5">
+		Оформление заказа
+	</h1>
+	<div class="row">
+		<div class="col-lg-8">
+			<form method="post"
+      				action="{% url 'checkout' %}">
+				{% csrf_token %}
+				<div class="card mb-4">
+					<div class="card-body">
+						<h5 class="mb-3">
+							Данные доставки
+						</h5>
+						<input class="form-control mb-3" name="delivery_name" placeholder="Имя" required>
+						<input class="form-control mb-3" name="delivery_phone" placeholder="Телефон" required>
+						<textarea class="form-control mb-3" name="delivery_address" placeholder="Адрес" required></textarea>
+						<textarea class="form-control" name="comment" placeholder="Комментарий"></textarea>
+					</div>
+				</div>
+				<div class="card">
+					<div class="card-body">
+						<h5>
+							Оплата
+						</h5>
+						<select class="form-select"
+								name="payment_method">
+							<option value="cash">
+								Наличными
+							</option>
+							<option value="card">
+								Картой
+							</option>
+							<option value="online">
+								Онлайн
+							</option>
+						</select>
+					</div>
+				</div>
+				<button class="btn btn-success mt-4">
+					Создать заказ
+				</button>
+			</form>
+		</div>
+		<div class="col-lg-4">
+			<div class="card">
+				<div class="card-body">
+					<h5>
+						Ваш заказ
+					</h5>
+					<hr>
+					<p>
+						Товаров:
+						{{ cart.total_items }}
+					</p>
+					<h4>
+						{{ cart.total_price }} сум
+					</h4>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

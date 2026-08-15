@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Профиль
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light min-vh-100 py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="row g-0">
+                        <div class="col-md-4 bg-primary text-white text-center p-4 d-flex flex-column justify-content-center">
+                            <img src="https://via.placeholder.com/150"
+                                 class="rounded-circle mx-auto mb-3"
+                                 width="120"
+                                 height="120"
+                                 alt="Avatar">
+                            <h5 class="mb-1">
+                                {{ user.username }}
+                            </h5>
+                            <p class="mb-4">
+                                Пользователь
+                            </p>
+                            <a href="{% url 'change-password' %}"
+                               class="btn btn-light btn-sm">
+                                Изменить пароль
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+
+                            <div class="card-body p-4 p-lg-5">
+
+                                <h3 class="mb-4">
+                                    Информация о профиле
+                                </h3>
+                                <div class="row g-4">
+
+                                    <div class="col-sm-6">
+                                        <h6 class="text-muted">
+                                            Имя пользователя
+                                        </h6>
+                                        <p class="mb-0">
+                                            {{ user.username }}
+                                        </p>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <h6 class="text-muted">
+                                            Email
+                                        </h6>
+
+                                        <p class="mb-0">
+                                            {{ user.email|default:"-" }}
+                                        </p>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <h6 class="text-muted">
+                                            Имя
+                                        </h6>
+                                        <p class="mb-0">
+                                            {{ user.first_name|default:"-" }}
+                                        </p>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <h6 class="text-muted">
+                                            Фамилия
+                                        </h6>
+                                        <p class="mb-0">
+                                            {{ user.last_name|default:"-" }}
+                                        </p>
+                                    </div>
+                                </div>
+                                <hr class="my-4">
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="{% url 'order_list' %}"
+                                       class="btn btn-primary">
+                                        Мои заказы
+                                    </a>
+                                    <a href="{% url 'wishlist' %}"
+                                       class="btn btn-outline-danger">
+                                        Избранное
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block banner %}
+    {% include "components/banner.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">
+                Категории
+            </h2>
+        </div>
+        <div class="row g-4">
+            {% for category in categories %}
+                <div class="col-lg-4 col-md-6">
+                    {% include "components/card_category.html" %}
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="aleфrt alert-light border text-center">
+                        Категории отсутствуют.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">
+                🔥 Популярные товары
+            </h2>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+                <div class="col-lg-4 col-md-6">
+                    {% include "components/card_product.html" %}
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border text-center">
+                        Популярных товаров пока нет.
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% if new_products %}
+    <section class="mb-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">
+                🆕 Новинки
+            </h2>
+        </div>
+        <div class="row g-4">
+            {% for product in new_products %}
+                <div class="col-lg-4 col-md-6">
+                    {% include "components/card_product.html" %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    {% if sale_products %}
+    <section>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0 text-danger">
+                💸 Скидки
+            </h2>
+        </div>
+        <div class="row g-4">
+            {% for product in sale_products %}
+                <div class="col-lg-4 col-md-6">
+                    {% include "components/card_product.html" %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

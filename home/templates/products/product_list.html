@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}
+Каталог
+{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">
+    Каталог товаров
+</h2>
+<div class="row">
+{% for product in products %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+    {% include "components/card_product.html" %}
+</div>
+
+{% empty %}
+<div class="col-12">
+    <div class="alert alert-info text-center">
+        Нет товаров.
+    </div>
+</div>
+
+{% endfor %}
+</div>
+{% endblock %}

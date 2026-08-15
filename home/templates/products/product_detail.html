@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+	{{ product.name }}
+{% endblock %}
+{% block content %}
+<div class="container py-5">
+	<div class="row">
+		<div class="col-md-6">
+			<div id="productCarousel" class="carousel slide">
+				<div class="carousel-inner">
+					{% for image in product.images.all %}
+					<div class="carousel-item {% if forloop.first %}active{% endif %}">
+						<img src="{{ image.image.url }}" class="d-block w-100 rounded" alt="{{ product.name }}">
+					</div>
+					{% empty %}
+					<div class="carousel-item active">
+						<img src="{{ product.image.url }}" class="d-block w-100 rounded" alt="No image">
+					</div>
+					{% endfor %}
+				</div>
+				<button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+					<span class="carousel-control-prev-icon"></span>
+				</button>
+
+				<button class="carousel-control-next"
+						type="button"
+						data-bs-target="#productCarousel"
+						data-bs-slide="next">
+					<span class="carousel-control-next-icon"></span>
+				</button>
+			</div>
+		</div>
+		<div class="col-md-6">
+
+			<h1>
+				{{ product.name }}
+			</h1>
+
+			<p class="text-muted">
+				Категория:
+				{{ product.category.name }}
+			</p>
+			{% if product.old_price %}
+			<h5>
+				<del class="text-muted">
+					{{ product.old_price }} сум
+				</del>
+			</h5>
+			<h3 class="text-danger">
+				{{ product.price }} сум
+			</h3>
+			{% else %}
+			<h3 class="text-primary">
+				{{ product.price }} сум
+			</h3>
+			{% endif %}
+			<p>
+				{{ product.description }}
+			</p>
+			<p>
+				В наличии:
+				{{ product.stock }}
+				шт.
+			</p>
+			<form method="post" action="{% url 'cart_add' %}">
+
+    		{% csrf_token %}
+
+    		<input type="hidden"
+           		name="product_id"
+           		value="{{ product.id }}">
+
+
+    		<label class="form-label">
+        		Количество
+    		</label>
+
+
+    		<input type="number"
+           		name="quantity"
+           		class="form-control mb-3"
+           		value="1"
+           		min="1"
+           		max="{{ product.stock }}">
+
+
+
+    		<button type="submit"
+            		class="btn btn-dark w-100">
+
+        		Добавить в корзину
+
+    		</button>
+
+
+		</form>
+			<br>
+			<form method="post" action="{% url 'wishlist_add' product.id %}">
+    			{% csrf_token %}
+
+    			<button type="submit" class="btn btn-dark w-100">
+        			❤️ Добавить в избранное
+    			</button>
+
+			</form>
+		</div>
+	</div>
+	<hr class="my-5">
+	<h3>
+		Отзывы
+	</h3>
+	{% for review in product.reviews.all %}
+	<div class="card mb-3">
+		<div class="card-body">
+			<h5>
+				{{ review.user.username }}
+			</h5>
+			<p>
+				{{ review.text }}
+			</p>
+		</div>
+	</div>
+	{% empty %}
+	<p>
+		Отзывов пока нет.
+	</p>
+	{% endfor %}
+</div>
+{% endblock %}

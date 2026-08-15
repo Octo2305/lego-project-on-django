@@ -1,0 +1,61 @@
+<footer class="bg-dark text-white mt-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 text-center">
+                <h5 class="mb-4">Навигация</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <a class="text-white text-decoration-none"
+                           href="{% url 'home' %}">
+                            Главная
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a class="text-white text-decoration-none"
+                           href="{% url 'products' %}">
+                            Каталог
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li class="mb-2">
+                        <a class="text-white text-decoration-none"
+                           href="{% url 'cart' %}">
+                            Корзина
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a class="text-white text-decoration-none"
+                           href="{% url 'wishlist' %}">
+                            Избранное
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a class="text-white text-decoration-none"
+                           href="{% url 'order_list' %}">
+                            Заказы
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-md-6 text-center text-md-end">
+                <h5 class="mb-4">Контакты</h5>
+                <p class="mb-2">
+                    Email: shop@example.com
+                </p>
+                <p class="mb-2">
+                    Телефон: +998 90 123-45-67
+                </p>
+                <p class="mb-0">
+                    Ташкент, Узбекистан
+                </p>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center">
+            <small>
+                © {% now "Y" %} Интернет-магазин Django. Все права защищены.
+            </small>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,13 @@
+<h2>Категории</h2>
+<div class="row">
+{% for category in categories %}
+<div class="col-md-4">
+    <h4>{{ category.name }}</h4>
+    {% if category.image %}
+        <img src="{{ category.image.url }}" width="200">
+    {% endif %}
+</div>
+{% empty %}
+<p>Нет категорий</p>
+{% endfor %}
+</div>

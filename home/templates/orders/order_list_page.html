@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}
+История заказов
+{% endblock %}
+{% block content %}
+<div class="container py-5">
+	<h2 class="mb-4">
+		История заказов
+	</h2>
+	{% if orders %}
+	<div class="table-responsive">
+		<table class="table table-hover align-middle">
+			<thead class="table-dark">
+				<tr>
+					<th>
+						№ заказа
+					</th>
+					<th>
+						Дата
+					</th>
+					<th>
+						Статус
+					</th>
+					<th>
+						Сумма
+					</th>
+					<th>
+						Подробнее
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for order in orders %}
+				<tr>
+					<td>
+						{{ order.id }}
+					</td>
+					<td>
+
+						{{ order.created_at|date:"d.m.Y" }}
+
+					</td>
+					<td>
+						{% if order.status == "pending" %}
+							<span class="badge text-bg-warning">
+								Ожидает
+							</span>
+						{% elif order.status == "confirmed" %}
+							<span class="badge text-bg-info">
+								Подтверждён
+							</span>
+						{% elif order.status == "delivered" %}
+
+							<span class="badge text-bg-success">
+								Доставлен
+							</span>
+						{% elif order.status == "cancelled" %}
+							<span class="badge text-bg-danger">
+								Отменён
+							</span>
+						{% else %}
+							<span class="badge text-bg-secondary">
+								{{ order.status }}
+							</span>
+						{% endif %}
+					</td>
+					<td>
+
+						{{ order.grand_total }} сум
+
+					</td>
+					<td>
+						<a href="{% url 'order_detail' order.id %}" class="btn btn-primary btn-sm">
+							Открыть
+						</a>
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	{% else %}
+
+	<div class="text-center py-5">
+		<h3>
+			📦 Заказов пока нет
+		</h3>
+		<p class="text-muted">
+			Вы ещё не совершали покупки
+		</p>
+		<a href="{% url 'products' %}" class="btn btn-primary">
+			Перейти в каталог
+		</a>
+	</div>
+	{% endif %}
+</div>
+
+{% endblock %}

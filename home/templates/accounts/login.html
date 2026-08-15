@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Вход
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+	<div class="row justify-content-center">
+		<div class="col-md-5">
+			<div class="card shadow">
+				<div class="card-body">
+					<h2 class="text-center mb-4">
+						Вход
+					</h2>
+					<form method="post">
+						{% csrf_token %}
+						<div class="mb-3">
+							<label class="form-label">
+								Имя пользователя
+							</label>
+							<input
+								type="text"
+								name="username"
+								class="form-control"
+								required>
+						</div>
+						<div class="mb-3">
+							<label class="form-label">
+								Пароль
+							</label>
+							<input
+								type="password"
+								name="password"
+								class="form-control"
+								required>
+						</div>
+						<div class="d-flex justify-content-between mb-3">
+							<div class="form-check">
+								<input
+									class="form-check-input"
+									type="checkbox"
+									name="remember"
+									id="remember">
+								<label
+									class="form-check-label"
+									for="remember">
+									Запомнить меня
+								</label>
+							</div>
+							<a href="#">
+								Забыли пароль?
+							</a>
+						</div>
+						<button
+							type="submit"
+							class="btn btn-primary w-100">
+							Войти
+						</button>
+					</form>
+					<hr>
+					<div class="text-center">
+						<p>
+							Нет аккаунта?
+							<a href="{% url 'register' %}">
+								Зарегистрироваться
+							</a>
+						</p>
+					</div>
+				</div>
+            </div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

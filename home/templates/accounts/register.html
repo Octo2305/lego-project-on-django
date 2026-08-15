@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Регистрация
+{% endblock %}
+
+{% block content %}
+
+<section class="vh-100 bg-light">
+	<div class="container h-100">
+		<div class="row d-flex justify-content-center align-items-center h-100">
+			<div class="col-lg-11">
+				<div class="card shadow rounded-4">
+					<div class="card-body p-md-5">
+						<div class="row justify-content-center">
+							<div class="col-md-10 col-lg-6 col-xl-5 order-2 order-lg-1">
+								<h2 class="text-center fw-bold mb-5">
+									Регистрация
+								</h2>
+								<form method="post">
+									{% csrf_token %}
+									<div class="mb-3">
+										<label class="form-label">
+											Имя пользователя
+										</label>
+										<input
+											type="text"
+											name="username"
+											class="form-control"
+											required>
+									</div>
+									<div class="mb-3">
+										<label class="form-label">
+											Email
+										</label>
+										<input
+											type="email"
+											name="email"
+											class="form-control"
+											required>
+									</div>
+									<div class="mb-3">
+										<label class="form-label">
+											Пароль
+										</label>
+										<input
+											type="password"
+											name="password"
+											class="form-control"
+											required>
+									</div>
+									<div class="mb-4">
+										<label class="form-label">
+											Повторите пароль
+										</label>
+										<input
+											type="password"
+											name="password_confirm"
+											class="form-control"
+											required>
+									</div>
+									<div class="form-check mb-4">
+										<input
+											class="form-check-input"
+											type="checkbox"
+											required
+											id="agree">
+										<label
+											class="form-check-label"
+											for="agree">
+											Я принимаю условия использования
+										</label>
+									</div>
+									<button
+										type="submit"
+										class="btn btn-primary w-100">
+										Зарегистрироваться
+									</button>
+								</form>
+								<hr>
+								<div class="text-center">
+									<p>
+										Уже есть аккаунт?
+										<a href="{% url 'login' %}">
+											Войти
+										</a>
+									</p>
+								</div>
+							</div>
+							<div class="col-md-10 col-lg-6 col-xl-7 d-flex align-items-center order-1 order-lg-2">
+								<img
+									src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/draw1.webp"
+									class="img-fluid"
+									alt="Register">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+{% endblock %}

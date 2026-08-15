@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Корзина
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+	<h2 class="mb-4">
+		Корзина
+	</h2>
+	{% if cart.items.all %}
+	<div class="row">
+		<div class="col-lg-8">
+			<div class="card">
+				<div class="card-body">
+					{% for item in cart.items.all %}
+					<div class="row align-items-center border-bottom py-3">
+						<div class="col-md-3">
+							{% if item.product.image %}
+							<img src="{{ item.product.image.url }}"
+								 class="img-fluid rounded"
+								 alt="{{ item.product.name }}">
+							{% endif %}
+						</div>
+						<div class="col-md-4">
+							<h5>
+								{{ item.product.name }}
+							</h5>
+							<p class="text-muted mb-0">
+								{{ item.product.price }} сум
+							</p>
+						</div>
+						<div class="col-md-3">
+							<form method="post" action="{% url 'cart_item' item.id %}">
+    							{% csrf_token %}
+    							<input type="number"
+           							name="quantity"
+           							value="{{ item.quantity }}"
+           							min="1"
+           							class="form-control">
+
+    							<button class="btn btn-sm btn-primary mt-2">
+        							Обновить
+    							</button>
+							</form>
+						</div>
+						<div class="col-md-2 text-end">
+							<h6>
+								{{ item.total_price }} сум
+							</h6>
+							<form method="post" action="{% url 'cart_item_delete' item.id %}">
+    							{% csrf_token %}
+    							<button class="btn btn-sm btn-danger">
+        							Удалить
+    							</button>
+							</form>
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-4">
+			<div class="card">
+				<div class="card-body">
+					<h5>Итого</h5>
+					<hr>
+					<div class="d-flex justify-content-between">
+						<span>
+							Товаров:
+						</span>
+						<strong>
+							{{ cart.total_items }}
+						</strong>
+					</div>
+					<div class="d-flex justify-content-between mt-3">
+						<span>Сумма:</span>
+						<h4>{{ cart.total_price }} сум</h4></div>
+					<a href="{% url 'checkout' %}" class="btn btn-success w-100 mt-3">
+    					Оформить заказ
+					</a>
+					<form method="post" action="{% url 'cart_clear' %}">
+						{% csrf_token %}
+						<button class="btn btn-outline-danger w-100 mt-2">
+							Очистить корзину
+						</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	{% else %}
+
+	<div class="text-center py-5">
+		<h2>🛒</h2>
+		<h4>Корзина пуста</h4>
+
+		<p class="text-muted">Добавьте товары из каталога</p>
+
+		<a href="{% url 'products' %}" class="btn btn-primary">Вернуться в каталог</a>
+	</div>
+	{% endif %}
+</div>
+
+{% endblock %}
